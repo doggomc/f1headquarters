@@ -1607,7 +1607,7 @@ async function collectManagerSnapshot() {
     { name: 'Backup backend', type: 'backend', url: 'https://f1admin-backup.onrender.com/healthz' }
   ];
   const targets = [...HQ_TARGETS, ...defaultTargets.filter(fallback => !HQ_TARGETS.some(target => new URL(target.url).origin === new URL(fallback.url).origin))];
-  const pageIds = new Set(CONTROLLABLE_PAGES.map(page => page.id).concat(['home', 'driver', 'team', 'private-cockpit', 'replay-cockpit']));
+  const pageIds = new Set(CONTROLLABLE_PAGES.map(page => page.id).concat(['home', 'driver', 'team', 'private-cockpit', 'replay-cockpit', 'learn-more']));
   const counter = async site => {
     try {
       const response = await fetch(`https://freef1-viewer-counter.calvinbotha1julie.workers.dev/admin/peaks?site=${site}`, { signal: AbortSignal.timeout(10000), redirect: 'error' });
