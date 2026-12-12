@@ -47,7 +47,7 @@ let sharedInitialized = false;
 let committedSharedSnapshot = null;
 let adminWriteTail = Promise.resolve();
 const PRODUCTION = process.env.NODE_ENV === 'production' || process.env.REQUIRE_PRODUCTION_SECRETS === '1';
-const SITE_URL = String(process.env.SITE_URL || 'https://freef1-live.vercel.app').replace(/\/+$/, '');
+const SITE_URL = String(process.env.SITE_URL || 'https://www.freef1.online').replace(/\/+$/, '');
 const ADMIN_USER = String(process.env.ADMIN_USER || (PRODUCTION ? '' : 'admin')).trim();
 const ADMIN_PASS = String(process.env.ADMIN_PASS || (PRODUCTION ? '' : 'admin'));
 const ADMIN_SECRET = String(process.env.ADMIN_SECRET || (PRODUCTION ? '' : 'local-development-only-change-before-deploy'));
@@ -108,12 +108,12 @@ async function sharedStoreRequest(command) {
   return payload;
 }
 const DEFAULT_ALLOWED_ORIGINS = PRODUCTION
-  ? 'https://freef1.netlify.app,https://freef1-live.vercel.app'
-  : 'https://freef1.netlify.app,https://freef1-live.vercel.app,http://localhost:4173,http://127.0.0.1:4173';
+  ? 'https://www.freef1.online'
+  : 'https://www.freef1.online,http://localhost:4173,http://127.0.0.1:4173';
 const ALLOWED_ORIGINS = new Set(parseOrigins(process.env.ALLOWED_ORIGIN || DEFAULT_ALLOWED_ORIGINS));
 // Vercel assigns a fresh hostname to each deployment. The team suffix is
 // required; frame-ancestors is generated per request from the approved referrer.
-const RELAY_LIVE_ORIGIN = 'https://freef1-live.vercel.app';
+const RELAY_LIVE_ORIGIN = 'https://www.freef1.online';
 const RELAY_EXTRA_ORIGINS = new Set(parseOrigins(process.env.RELAY_ALLOWED_ORIGINS || ''));
 const RELAY_PREVIEW = /^https:\/\/freef1-[a-z0-9-]+-f4-ac7f\.vercel\.app$/;
 function isRelayOrigin(origin) {
@@ -1168,7 +1168,7 @@ app.get('/api/stream/weelo', async (req, res) => {
 /* Stripped (ad-free) weellz.live embed document + 16-byte AES-128 key relay.
    Video manifests and segments stream directly from weelo.live to the viewer's browser;
    only the cached player HTML shell and 16-byte decryption keys touch this process. */
-const WEELLZ_EMBED_FRAME_ANCESTORS = "https://freef1-live.vercel.app";
+const WEELLZ_EMBED_FRAME_ANCESTORS = "https://www.freef1.online";
 function relayEmbedPolicy(req, res, policy) {
   const refererOrigin = normalizeOrigin(req.headers.referer || '');
   const preview = refererOrigin && isRelayOrigin(refererOrigin) && refererOrigin !== RELAY_LIVE_ORIGIN
@@ -1603,10 +1603,10 @@ let managerSnapshotPending = null;
 const managerSnapshotRates = new Map();
 async function collectManagerSnapshot() {
   const defaultTargets = [
-    { name: 'Main frontend', type: 'frontend', url: 'https://freef1-live.vercel.app/' },
-    { name: 'Main backend', type: 'backend', url: 'https://f1admin.onrender.com/healthz' },
-    { name: 'Backup frontend', type: 'frontend', url: 'https://freef1-backup.vercel.app/' },
-    { name: 'Backup backend', type: 'backend', url: 'https://f1admin-backup.onrender.com/healthz' }
+    { name: 'Main frontend', type: 'frontend', url: 'https://www.freef1.online/' },
+    { name: 'Main backend', type: 'backend', url: 'https://admin.freef1.online/healthz' },
+    { name: 'Backup frontend', type: 'frontend', url: 'https://backup.freef1.online/' },
+    { name: 'Backup backend', type: 'backend', url: 'https://backup-admin.freef1.online/healthz' }
   ];
   const targets = [...HQ_TARGETS, ...defaultTargets.filter(fallback => !HQ_TARGETS.some(target => new URL(target.url).origin === new URL(fallback.url).origin))];
   const pageIds = new Set(CONTROLLABLE_PAGES.map(page => page.id).concat(['home', 'driver', 'team', 'private-cockpit', 'replay-cockpit', 'learn-more']));
